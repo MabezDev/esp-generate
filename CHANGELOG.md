@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update the template for esp-hal 1.3.0: esp-rtos 0.5.0, esp-bootloader-esp-idf 0.7.0, esp-alloc 0.12.0 and esp-backtrace 0.21.0. Generated projects require Rust 1.100.
+- Generated projects print through `esp-log` instead of the deprecated `esp-println`, which enables esp-hal's `unstable` feature when logging over espflash. `esp-backtrace` prints through `log` instead of its deprecated `println` feature.
+- Without probe-rs, logs and panic output go to USB-Serial-JTAG on chips that have it, and to UART0 on other chips or with `wokwi`. They no longer switch to whichever port is connected at runtime.
+- The `alloc` heap in reclaimed RAM is sized by `esp_bootloader_esp_idf::RECLAIMED_MEMORY_SIZE`, which is 8 KB smaller on the ESP32-S3 and ESP32-P4.
+
 ### Fixed
 
 - Generated projects with `stack-smashing-protection` pass clippy on current nightly, which renamed `clippy::large_stack_frames` to `clippy::large_unopt_stack_frames`

@@ -9,7 +9,8 @@ options:
     name: unstable-hal
     display_name: Enable unstable HAL features.
     help: "This configuration enables unstable esp-hal features.
-      These come with no stability guarantees, and could be changed or removed at any time."
+      These come with no stability guarantees, and could be changed or removed at any time.
+      Logging or esp-backtrace without probe-rs enables esp-hal's unstable feature regardless of this option."
 
   - !Option
     name: alloc

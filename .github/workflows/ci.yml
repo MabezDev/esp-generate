@@ -57,6 +57,8 @@ jobs:
           default: true
           buildtargets: ${{ matrix.chip }}
           ldproxy: false
+          # 1.100.0.0 is a pre-release, which `latest` does not pick.
+          version: 1.100.0.0
 
       # Rust toolchain for RISC-V:
       - if: ${{ !contains(fromJson('["esp32", "esp32s2", "esp32s3"]'), matrix.chip) }}
